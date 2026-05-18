@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Músicas de Twice</title>
+<meta name="description" content="Página dedicada al grupo de K-pop Twice, sus canciones populares y su impacto en la música.">
+<style>
+/* ===== RESET & BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box;}
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+body{font-family:'Outfit',sans-serif;background:#fff0f6;color:#2d2d2d;overflow-x:hidden;transition:background .5s,color .5s;}
+
+/* ===== DARK MODE ===== */
+body.dark{background:#1a1028;color:#e8d5f5;}
+body.dark .card{background:#2a1d3e;border-color:#6b3fa0;}
+body.dark .card h3{color:#f0c0e8;}
+body.dark .card p{color:#c9b0dd;}
+body.dark .about{background:linear-gradient(135deg,#2a1040,#1a1028);color:#e8d5f5;}
+body.dark .search-input{background:#2a1d3e;color:#e8d5f5;border-color:#6b3fa0;}
+body.dark .special-msg{background:#2a1d3e;color:#e8d5f5;border-color:#c77dba;}
+body.dark footer{background:#0d0815;color:#9a7bb5;}
+body.dark .modal-overlay .modal{background:#2a1d3e;color:#e8d5f5;}
+
+/* ===== ANIMATED GRADIENT HEADER ===== */
+header{background:linear-gradient(270deg,#ff6b9d,#c44dff,#ff6bb5,#ff9a56,#ff6b9d);background-size:800% 800%;animation:gradientShift 8s ease infinite;padding:60px 20px;text-align:center;position:relative;overflow:hidden;}
+@keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+header h1{font-size:clamp(2rem,6vw,3.5rem);color:#fff;font-weight:800;text-shadow:0 4px 20px rgba(0,0,0,.3);animation:fadeInDown .8s ease-out;}
+header p{color:rgba(255,255,255,.9);font-size:1.1rem;margin-top:8px;animation:fadeInDown 1s ease-out .2s both;}
+.header-sparkles{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;}
+.sparkle{position:absolute;width:6px;height:6px;background:#fff;border-radius:50%;animation:sparkleAnim 2s ease-in-out infinite;}
+@keyframes sparkleAnim{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+
+/* ===== NAV BUTTONS ===== */
+.nav-btns{position:absolute;top:16px;right:16px;display:flex;gap:8px;z-index:10;}
+.nav-btns button{background:rgba(255,255,255,.25);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);color:#fff;padding:8px 16px;border-radius:50px;cursor:pointer;font-family:inherit;font-weight:600;font-size:.85rem;transition:all .3s;}
+.nav-btns button:hover{background:rgba(255,255,255,.45);transform:scale(1.05);}
+
+/* ===== FADE-IN ANIMATION ===== */
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.scroll-reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.scroll-reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ===== ABOUT SECTION ===== */
+.about{background:linear-gradient(135deg,#ffe0ee,#f5e6ff);padding:60px 20px;text-align:center;}
+.about-inner{max-width:800px;margin:0 auto;}
+.about h2{font-size:2rem;color:#c44dff;margin-bottom:16px;font-weight:700;}
+.about p{font-size:1.05rem;line-height:1.8;color:#555;max-width:700px;margin:0 auto;}
+body.dark .about p{color:#c0aad5;}
+
+/* ===== SEARCH ===== */
+.search-section{padding:30px 20px 10px;text-align:center;}
+.search-input{width:100%;max-width:500px;padding:14px 24px;border-radius:50px;border:2px solid #e0b0ff;font-size:1rem;font-family:inherit;outline:none;transition:all .3s;background:#fff;}
+.search-input:focus{border-color:#c44dff;box-shadow:0 0 20px rgba(196,77,255,.2);}
+
+/* ===== SONGS GRID ===== */
+.songs{padding:40px 20px 60px;max-width:1100px;margin:0 auto;}
+.songs h2{text-align:center;font-size:2rem;color:#c44dff;margin-bottom:30px;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+
+/* ===== CARDS ===== */
+.card{background:#fff;border-radius:20px;overflow:hidden;border:2px solid #f0d0ff;cursor:pointer;transition:transform .35s cubic-bezier(.25,.8,.25,1),box-shadow .35s;position:relative;}
+.card:hover{transform:scale(1.05);box-shadow:0 16px 40px rgba(196,77,255,.25);}
+.card-img{width:100%;height:200px;object-fit:cover;display:block;}
+.card-body{padding:16px;}
+.card h3{font-size:1.15rem;color:#9b30ff;margin-bottom:6px;}
+.card p{font-size:.9rem;color:#777;line-height:1.5;}
+.card-detail{max-height:0;overflow:hidden;transition:max-height .4s ease;font-size:.85rem;color:#999;padding:0 16px;line-height:1.6;}
+.card-detail.open{max-height:200px;padding:0 16px 16px;}
+body.dark .card-detail{color:#b0a0c8;}
+.card-badge{position:absolute;top:12px;right:12px;background:linear-gradient(135deg,#ff6bb5,#c44dff);color:#fff;font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:20px;}
+
+/* ===== SPECIAL BUTTON ===== */
+.special-section{text-align:center;padding:40px 20px;}
+.special-btn{background:linear-gradient(135deg,#ff6bb5,#c44dff);color:#fff;border:none;padding:16px 36px;border-radius:50px;font-size:1.1rem;font-weight:700;font-family:inherit;cursor:pointer;transition:transform .3s,box-shadow .3s;box-shadow:0 6px 20px rgba(196,77,255,.35);}
+.special-btn:hover{transform:scale(1.08);box-shadow:0 10px 30px rgba(196,77,255,.5);}
+.special-msg{margin-top:20px;padding:20px;border-radius:16px;background:#fff;border:2px solid #e0b0ff;max-width:600px;margin-left:auto;margin-right:auto;display:none;animation:fadeInUp .5s ease;font-size:1rem;line-height:1.7;color:#555;}
+.special-msg.show{display:block;}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;}
+.modal-overlay.active{display:flex;}
+.modal{background:#fff;border-radius:24px;max-width:500px;width:100%;padding:32px;text-align:center;animation:fadeInUp .4s ease;position:relative;}
+.modal h3{font-size:1.5rem;color:#c44dff;margin-bottom:10px;}
+.modal p{color:#666;line-height:1.7;font-size:.95rem;}
+.modal-close{position:absolute;top:12px;right:16px;background:none;border:none;font-size:1.5rem;cursor:pointer;color:#aaa;transition:color .2s;}
+.modal-close:hover{color:#c44dff;}
+.modal-img{width:100%;height:200px;object-fit:cover;border-radius:16px;margin-bottom:16px;}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;padding:30px 20px;background:#f5e6ff;color:#9b7bb5;font-size:.85rem;}
+footer span{color:#c44dff;font-weight:600;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){header{padding:40px 16px;}.grid{grid-template-columns:1fr;}.nav-btns{top:10px;right:10px;}.nav-btns button{padding:6px 12px;font-size:.75rem;}}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-sparkles" id="sparkles"></div>
+  <div class="nav-btns">
+    <button id="darkToggle" onclick="toggleDark()">🌙 Modo Oscuro</button>
+  </div>
+  <h1>✨ Músicas de Twice ✨</h1>
+  <p>El grupo de K-pop que conquistó el mundo</p>
+</header>
+
+<!-- ===== ABOUT ===== -->
+<section class="about">
+  <div class="about-inner scroll-reveal">
+    <h2>Acerca de Twice y su carrera</h2>
+    <p>TWICE es un grupo femenino surcoreano formado por JYP Entertainment a través del programa de supervivencia "Sixteen" en 2015. Conformado por nueve talentosas miembros — Nayeon, Jeongyeon, Momo, Sana, Jihyo, Mina, Dahyun, Chaeyoung y Tzuyu — el grupo debutó el 20 de octubre de 2015 con "Like Ooh-Ahh", convirtiéndose en el primer grupo de K-pop en alcanzar 100 millones de visitas con un video debut. Desde entonces, TWICE ha dominado las listas musicales con éxitos como "Cheer Up", "TT", "Fancy" y "Feel Special", consolidándose como uno de los grupos de K-pop más influyentes y exitosos de la historia.</p>
+  </div>
+</section>
+
+<!-- ===== SEARCH ===== -->
+<section class="search-section">
+  <input type="text" class="search-input" id="searchInput" placeholder="🔍 Buscar canciones..." oninput="filterSongs()">
+</section>
+
+<!-- ===== SONGS ===== -->
+<section class="songs">
+  <h2 class="scroll-reveal">🎵 Canciones Populares</h2>
+  <div class="grid" id="songsGrid">
+
+    <div class="card scroll-reveal" data-name="feel special" onclick="openModal(0)">
+      <div class="card-badge">🔥 Hit</div>
+      <canvas class="card-img" data-colors="#8b5cf6,#ec4899,#1e1b4b" data-text="Feel Special"></canvas>
+      <div class="card-body">
+        <h3>Feel Special</h3>
+        <p>Una canción emotiva sobre encontrar fuerza en el amor.</p>
+      </div>
+      <div class="card-detail">Lanzada en septiembre de 2019. El MV acumuló más de 400 millones de vistas. La canción habla sobre encontrar a esa persona especial que te hace sentir única.</div>
+    </div>
+
+    <div class="card scroll-reveal" data-name="the feels" onclick="openModal(1)">
+      <div class="card-badge">🌍 Global</div>
+      <canvas class="card-img" data-colors="#f59e0b,#ef4444,#7c3aed" data-text="The Feels"></canvas>
+      <div class="card-body">
+        <h3>The Feels</h3>
+        <p>Primer sencillo completamente en inglés de TWICE.</p>
+      </div>
+      <div class="card-detail">Lanzada en octubre de 2021. Fue su primer sencillo íntegramente en inglés, alcanzando el Billboard Hot 100 y consolidando su presencia global.</div>
+    </div>
+
+    <div class="card scroll-reveal" data-name="fancy" onclick="openModal(2)">
+      <div class="card-badge">💜 Iconic</div>
+      <canvas class="card-img" data-colors="#ec4899,#8b5cf6,#06b6d4" data-text="Fancy"></canvas>
+      <div class="card-body">
+        <h3>Fancy</h3>
+        <p>Un giro más maduro y sofisticado en su estilo musical.</p>
+      </div>
+      <div class="card-detail">Lanzada en abril de 2019. Marcó una transición hacia un sonido más maduro y conceptual. El MV superó las 500 millones de vistas en YouTube.</div>
+    </div>
+
+    <div class="card scroll-reveal" data-name="cheer up" onclick="openModal(3)">
+      <div class="card-badge">👑 Clásico</div>
+      <canvas class="card-img" data-colors="#10b981,#f59e0b,#ec4899" data-text="Cheer Up"></canvas>
+      <div class="card-body">
+        <h3>Cheer Up</h3>
+        <p>El hit que las catapultó a la fama internacional.</p>
+      </div>
+      <div class="card-detail">Lanzada en abril de 2016. Ganó "Canción del Año" en los Melon Music Awards y Mnet Asian Music Awards. Su frase "Shy shy shy" se volvió viral globalmente.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== SPECIAL BUTTON ===== -->
+<section class="special-section scroll-reveal">
+  <button class="special-btn" onclick="showSpecial()">💖 ¿Por qué Twice es especial?</button>
+  <div class="special-msg" id="specialMsg"></div>
+</section>
+
+<!-- ===== MODAL ===== -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal(event)">&times;</button>
+    <canvas class="modal-img" id="modalImg"></canvas>
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="scroll-reveal">
+  <p>Hecho con 💖 para fans de <span>TWICE</span> — ONCE forever | 2025</p>
+</footer>
+
+<script>
+/* ===== SONG DATA ===== */
+const songs = [
+  {title:"Feel Special",desc:"Lanzada el 23 de septiembre de 2019, 'Feel Special' es el octavo mini álbum de TWICE. La canción trata sobre encontrar consuelo y fuerza en alguien especial. Cada miembro grabó una intro personal hablando sobre sus luchas, haciendo la canción profundamente emotiva. El MV ha acumulado más de 400 millones de vistas.",colors:["#8b5cf6","#ec4899","#1e1b4b"]},
+  {title:"The Feels",desc:"Lanzada el 1 de octubre de 2021, 'The Feels' fue el primer sencillo completamente en inglés de TWICE. La canción tiene un sonido retro-pop vibrante y alcanzó el puesto 83 en el Billboard Hot 100, consolidando la presencia global del grupo.",colors:["#f59e0b","#ef4444","#7c3aed"]},
+  {title:"Fancy",desc:"Lanzada el 22 de abril de 2019, 'Fancy' marcó una transición hacia un concepto más maduro y elegante. La producción mezcla synth-pop con elementos retro. El MV superó las 500 millones de vistas en YouTube y es considerada una de sus mejores canciones.",colors:["#ec4899","#8b5cf6","#06b6d4"]},
+  {title:"Cheer Up",desc:"Lanzada el 25 de abril de 2016, 'Cheer Up' fue el sencillo que catapultó a TWICE a la fama. Ganó 'Canción del Año' en los Melon Music Awards y MAMA. Su icónica frase 'Shy shy shy' se convirtió en un fenómeno viral en toda Asia y el mundo.",colors:["#10b981","#f59e0b","#ec4899"]}
+];
+
+/* ===== DRAW CARD IMAGES (generative art) ===== */
+function drawCardArt(canvas, colors, text, w, h) {
+  canvas.width = w; canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  // gradient bg
+  const grd = ctx.createLinearGradient(0,0,w,h);
+  grd.addColorStop(0, colors[0]); grd.addColorStop(0.5, colors[1]); grd.addColorStop(1, colors[2]);
+  ctx.fillStyle = grd; ctx.fillRect(0,0,w,h);
+  // decorative circles
+  for(let i=0;i<12;i++){
+    ctx.beginPath();
+    ctx.arc(Math.random()*w, Math.random()*h, 20+Math.random()*40, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(255,255,255,${0.05+Math.random()*0.1})`;
+    ctx.fill();
+  }
+  // musical notes
+  ctx.font = `${30+Math.random()*20}px serif`;
+  const notes = ['♪','♫','♬','✦','★'];
+  for(let i=0;i<6;i++){
+    ctx.fillStyle = `rgba(255,255,255,${0.15+Math.random()*0.2})`;
+    ctx.fillText(notes[i%5], Math.random()*w, Math.random()*h);
+  }
+  // text
+  ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.min(w/8,36)}px Outfit,sans-serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 10;
+  ctx.fillText(text, w/2, h/2);
+  // TWICE watermark
+  ctx.font = `600 ${Math.min(w/16,16)}px Outfit,sans-serif`;
+  ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.shadowBlur = 0;
+  ctx.fillText('TWICE', w/2, h-20);
+}
+
+// Init card canvases
+document.querySelectorAll('.card canvas.card-img').forEach(c => {
+  const cols = c.dataset.colors.split(',');
+  drawCardArt(c, cols, c.dataset.text, 500, 300);
+});
+
+/* ===== SPARKLES ===== */
+(function createSparkles(){
+  const cont = document.getElementById('sparkles');
+  for(let i=0;i<20;i++){
+    const s = document.createElement('div');
+    s.className='sparkle';
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*100+'%';
+    s.style.animationDelay = Math.random()*3+'s';
+    s.style.animationDuration = (1.5+Math.random()*2)+'s';
+    s.style.width = s.style.height = (3+Math.random()*5)+'px';
+    cont.appendChild(s);
+  }
+})();
+
+/* ===== SCROLL REVEAL ===== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, {threshold:0.15});
+document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+/* ===== DARK MODE ===== */
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  const btn = document.getElementById('darkToggle');
+  btn.textContent = document.body.classList.contains('dark') ? '☀️ Modo Claro' : '🌙 Modo Oscuro';
+}
+
+/* ===== SEARCH / FILTER ===== */
+function filterSongs(){
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  document.querySelectorAll('.card').forEach(c => {
+    c.style.display = c.dataset.name.includes(q) ? '' : 'none';
+  });
+}
+
+/* ===== MODAL ===== */
+function openModal(i){
+  const s = songs[i];
+  document.getElementById('modalTitle').textContent = s.title;
+  document.getElementById('modalText').textContent = s.desc;
+  const mc = document.getElementById('modalImg');
+  drawCardArt(mc, s.colors, s.title, 500, 250);
+  document.getElementById('modalOverlay').classList.add('active');
+}
+function closeModal(e){
+  if(e.target.classList.contains('modal-overlay')||e.target.classList.contains('modal-close'))
+    document.getElementById('modalOverlay').classList.remove('active');
+}
+
+/* ===== SPECIAL MESSAGE ===== */
+const specialMsgs = [
+  "💖 TWICE tiene 9 miembros increíbles, cada una con un talento único que complementa al grupo perfectamente. ¡Son la definición de trabajo en equipo!",
+  "🌟 Su nombre significa que tocan el corazón de los fans dos veces: una a través de los oídos con su música y otra a través de los ojos con su performance.",
+  "🏆 Han ganado más de 100 premios musicales, incluyendo múltiples 'Canción del Año' y 'Daesangs', los premios más prestigiosos del K-pop.",
+  "🌍 Son el primer grupo de K-pop femenino en realizar un estadio tour en EE.UU. y llenar el SoFi Stadium con más de 50,000 fans.",
+  "💝 Su fandom 'ONCE' es uno de los más dedicados del mundo. El nombre significa que TWICE y ONCE se complementan para ser UNO."
+];
+let msgIdx = 0;
+function showSpecial(){
+  const el = document.getElementById('specialMsg');
+  el.textContent = specialMsgs[msgIdx];
+  el.classList.remove('show');
+  void el.offsetWidth; // reflow
+  el.classList.add('show');
+  msgIdx = (msgIdx+1) % specialMsgs.length;
+}
+</script>
+</body>
+</html>
